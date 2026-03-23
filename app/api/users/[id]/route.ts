@@ -3,10 +3,10 @@ import dbConnect from '@/lib/db';
 import { User } from '@/models/User';
 import bcrypt from 'bcryptjs';
 
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   await dbConnect();
   try {
-    const { id } = params;
+    const { id } = await params;
     const body = await request.json();
     
     const user = await User.findById(id);
